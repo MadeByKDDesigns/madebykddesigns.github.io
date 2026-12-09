@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { HashRouter, Link, NavLink, Navigate, Route, Routes } from 'react-router-dom';
 import { Mail, MapPin } from 'lucide-react';
 import VoteModal from '@/components/VoteModal';
+import GooglePlayModal from '@/components/GooglePlayModal';
 import { supabase } from '@/lib/supabaseClient';
 
 const navigationItems = [
@@ -167,6 +168,7 @@ type AppCardData = {
   alt: string;
   googlePlayUrl: string;
   surveyUrl: string;
+  comingSoon?: boolean;
 };
 
 const appCards: AppCardData[] = [
@@ -193,6 +195,7 @@ const appCards: AppCardData[] = [
     image: 'images/3._Moodly.png',
     name: 'Moodly',
     surveyUrl: 'https://google.com',
+    comingSoon: true,
   },
 ];
 
@@ -206,6 +209,7 @@ function AppPreview({ app }: { app: AppCardData }) {
 
 function AppCard({ app }: { app: AppCardData }) {
   const [voteOpen, setVoteOpen] = useState(false);
+  const [playOpen, setPlayOpen] = useState(false);
 
   return (
     <article className="app-card">
@@ -213,11 +217,16 @@ function AppCard({ app }: { app: AppCardData }) {
       <div className="app-card-body">
         <h2>{app.name}</h2>
         <p>{app.description}</p>
-        <a className="store-button" href={app.googlePlayUrl} rel="noreferrer" target="_blank"><span aria-hidden="true">▶</span> Get it on Google Play</a>
+        {app.comingSoon ? (
+          <button className="store-button" onClick={() => setPlayOpen(true)} type="button"><span aria-hidden="true">▶</span> Coming soon to Google Play</button>
+        ) : (
+          <a className="store-button" href={app.googlePlayUrl} rel="noreferrer" target="_blank"><span aria-hidden="true">▶</span> Get it on Google Play</a>
+        )}
         <button className="vote-button" onClick={() => setVoteOpen(true)} type="button">Vote for iOS</button>
         <a className="survey-link" href={app.surveyUrl} rel="noreferrer" target="_blank">Feedback survey</a>
       </div>
       <VoteModal appName={app.name} open={voteOpen} onClose={() => setVoteOpen(false)} />
+      {app.comingSoon && <GooglePlayModal appName={app.name} open={playOpen} onClose={() => setPlayOpen(false)} />}
     </article>
   );
 }

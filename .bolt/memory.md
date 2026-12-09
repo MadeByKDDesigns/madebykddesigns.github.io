@@ -2,8 +2,9 @@
 
 ## Product intent & audience
 
-- Site includes an "apps" page showcasing multiple apps in a card grid with previews, actions, and a support section.
-- App-specific content (names, descriptions, images) is placeholder and will be replaced by the user.
+- "Apps" page showcasing multiple apps in a card grid with previews, actions, and a support section.
+- Known apps: Moodly, plus Restaurant Week and Weather Wardrobe.
+- App names/descriptions/images were placeholders; real content is being applied by the user over time.
 
 ## Brand personality & voice
 
@@ -11,16 +12,19 @@
 
 ## Visual design & UX direction
 
-- Apps page layout: centered header/title, four-card grid, per-card preview panels, action buttons, and a support section below.
+- Apps page layout: centered header, four-card grid, per-card preview panels, action buttons, support section below.
+- Established modal/popup pattern: shared visual styling across popups (e.g. iOS vote popup, now Moodly Google Play notify popup) with email input, submit, and confirmation state ("You're on the list!").
 - Tuned aesthetic: compact header, balanced card proportions, refined spacing, softer borders, understated support panel.
 - Stack: Vite + React, Tailwind CSS, Lucide React icons, `@/` path alias → `src/`.
 
 ## Decisions, constraints & rationale
 
-- Apps page styling/spacing adjusted to match a user-provided reference layout; app content intentionally left unchanged pending next prompt.
-- No new UI/icon packages installed.
+- Moodly's "Get it on Google Play" button replaced with "Coming soon to Google Play"; clicking opens the styled notify popup instead of linking out.
+- Google Play waitlist stored in a new database table (email + app name) so other apps can reuse the pattern.
+- Other apps keep normal Google Play links.
+- Email notifications exist for new waitlist rows (from the waitlist table), but the Moodly popup submissions are not yet wired to an email alert — only the contact form and iOS votes triggers are covered.
 
 ## Open questions & assumptions
 
-- Correct app names, descriptions, and preview images are expected in the user's next prompt.
-- Reference layout proportions are the desired target; further tweaks may follow once real content is supplied.
+- Whether the Moodly waitlist should also trigger the per-signup email notification to the owner (user hasn't confirmed).
+- Possibility of extending the "coming soon" popup pattern to other apps pending launch.
