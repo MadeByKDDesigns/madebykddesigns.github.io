@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { HashRouter, Link, NavLink, Navigate, Route, Routes } from 'react-router-dom';
-import { Mail, MapPin } from 'lucide-react';
+import { Instagram, Mail, MapPin } from 'lucide-react';
 import VoteModal from '@/components/VoteModal';
 import GooglePlayModal from '@/components/GooglePlayModal';
 import { supabase } from '@/lib/supabaseClient';
@@ -31,6 +31,27 @@ function SiteHeader() {
         ))}
       </nav>
     </header>
+  );
+}
+
+function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <nav className="footer-nav" aria-label="Footer navigation">
+        <NavLink className="footer-link" end to="/">About</NavLink>
+        <NavLink className="footer-link" to="/apps">Apps</NavLink>
+        <NavLink className="footer-link" to="/contact">Contact</NavLink>
+      </nav>
+      <a
+        className="footer-social-link"
+        href="https://www.instagram.com/made.by.kd.designs/"
+        rel="noreferrer"
+        target="_blank"
+      >
+        <Instagram size={15} strokeWidth={1.8} />
+        <span>Instagram</span>
+      </a>
+    </footer>
   );
 }
 
@@ -289,6 +310,7 @@ function App() {
           <Route element={<ContactPage />} path="/contact" />
           <Route element={<Navigate replace to="/" />} path="*" />
         </Routes>
+        <SiteFooter />
       </main>
     </HashRouter>
   );
