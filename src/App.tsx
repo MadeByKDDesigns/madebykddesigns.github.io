@@ -190,7 +190,7 @@ const appCards: AppCardData[] = [
   },
   {
     alt: 'Moodly app preview showing an emotion calendar',
-    description: 'check in with yourself and reflect on how you've been feeling',
+    description: 'check in with yourself and reflect on how you\'ve been feeling',
     googlePlayUrl: 'https://google.com',
     image: 'images/3._Moodly.png',
     name: 'Moodly',
