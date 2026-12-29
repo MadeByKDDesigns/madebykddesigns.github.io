@@ -145,7 +145,7 @@ function AboutPage() {
           <strong>Chicago</strong>
         </div>
         <Link className="detail-item stacked-detail" to="/apps">
-          <div className="stat-number">3</div>
+          <div className="stat-number">2</div>
           <strong>Apps shipped</strong>
         </Link>
         <Link className="detail-item email-detail" to="/contact">
