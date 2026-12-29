@@ -17,6 +17,7 @@
 - Established modal/popup pattern: shared visual styling across popups (e.g. iOS vote popup, Moodly Google Play notify popup) with email input, submit, and confirmation state ("You're on the list!").
 - Tuned aesthetic: compact header, balanced card proportions, refined spacing, softer borders, understated support panel.
 - Warm off-white theme color (`#fffdfb`) set for mobile browser chrome.
+- Favicon: simple "KD" monogram (chosen over a screenshot, unreadable at small sizes).
 - Stack: Vite + React, Tailwind CSS, Lucide React icons, `@/` path alias → `src/`.
 
 ## Decisions, constraints & rationale
@@ -25,10 +26,12 @@
 - Google Play waitlist stored in a database table (email + app name) so other apps can reuse the pattern.
 - Other apps keep normal Google Play links.
 - Email notifications exist for new waitlist rows, but Moodly popup submissions are not yet wired to an email alert — only the contact form and iOS votes triggers are covered.
-- SEO/social metadata currently minimal: title set ("KD Designs — Indie app developer"), theme color set, Twitter card set to summary_large_image; missing meta description, Open Graph tags, and a favicon; social share image is a Bolt placeholder. Proposed adding description, OG tags, favicon, and a custom share image (pending user confirmation).
+- SEO/social metadata completed: exact title "KD Designs - Indie app creator" (hyphen, not em dash), meta description, OG tags, favicon, and a custom social share image.
+- Social share image is generated at build time by a build script that composes every image in the app-images folder into the share asset — adding/changing app cards regenerates it automatically on next build (not pulled from the live site). Script had a working-directory resolution bug that was fixed (paths resolve from project root, not scripts folder).
+- See `.bolt/prompt` for standing stack and design instructions.
 
 ## Open questions & assumptions
 
 - Whether the Moodly waitlist should also trigger the per-signup email notification to the owner (user hasn't confirmed).
 - Possibility of extending the "coming soon" popup pattern to other apps pending launch.
-- Whether to proceed with adding meta description, Open Graph tags, favicon, and a custom social share image.
+- User should confirm the generated share image looks as expected on first deploy.
