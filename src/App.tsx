@@ -43,13 +43,13 @@ function SiteFooter() {
         <NavLink className="footer-link" to="/contact">Contact</NavLink>
       </nav>
       <a
+        aria-label="Instagram"
         className="footer-social-link"
         href="https://www.instagram.com/made.by.kd.designs/"
         rel="noreferrer"
         target="_blank"
       >
-        <Instagram size={15} strokeWidth={1.8} />
-        <span>Instagram</span>
+        <Instagram size={17} strokeWidth={1.8} aria-label="Instagram" />
       </a>
     </footer>
   );
