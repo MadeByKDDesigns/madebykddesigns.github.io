@@ -178,7 +178,7 @@ const appCards: AppCardData[] = [
     googlePlayUrl: 'https://google.com',
     image: 'images/2._Restaurant_Week.png',
     name: 'Restaurant Week',
-    surveyUrl: 'https://google.com',
+    surveyUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfaAnofncqRG9b7MiBk0jlX7UMZQBDKyihgf2kibWfY1LOvOA/viewform?usp=dialog',
   },
   {
     alt: 'Weather Wardrobe app preview showing outfit recommendations',
@@ -190,7 +190,7 @@ const appCards: AppCardData[] = [
   },
   {
     alt: 'Moodly app preview showing an emotion calendar',
-    description: 'check in with yourself and see how you feel',
+    description: 'check in with yourself and reflect on how you've been feeling',
     googlePlayUrl: 'https://google.com',
     image: 'images/3._Moodly.png',
     name: 'Moodly',
@@ -252,8 +252,8 @@ function AppsPage() {
           <small>@Made-by-KD-Designs</small>
         </a>
         <p>
-          <span>or provide feedback via the</span>
-          <span>surveys linked above</span>
+          <span>Or follow me on Instagram</span>
+          <span>or share your feedback</span>
         </p>
       </div>
     </section>
