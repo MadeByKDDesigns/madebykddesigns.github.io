@@ -203,8 +203,7 @@ h1 span { color: #14151d; font-weight: inherit; }
 .support-button small { font-size: 9px; font-weight: 500; opacity: 0.72; }
 .support-button:hover { background: #2b2d36; box-shadow: 0 9px 18px rgba(20, 21, 29, 0.2); transform: translateY(-1px); }
 .support-button:active { transform: translateY(0); }
-.apps-support p { color: #646570; font-size: 12px; line-height: 1.25; margin: 8px auto 0; max-width: 760px; }
-.apps-support p span { display: block; }
+.apps-support p { color: #646570; font-size: 12px; line-height: 1.5; margin: 8px auto 0; max-width: 760px; }
 .apps-support-link, .apps-support-feedback {
   background: transparent;
   border: 0;
@@ -261,7 +260,8 @@ h1 span { color: #14151d; font-weight: inherit; }
   .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .app-card-body h2 { font-size: 16px; }
   .apps-support { margin-top: 18px; padding: 20px 16px; }
-  .apps-support p { font-size: 11px; }
+  .apps-support p { font-size: 11px; line-height: 1.25; }
+  .apps-support p span { display: block; }
   .feedback-grid { grid-template-columns: 1fr; }
   .contact-content { display: block; min-height: 0; padding: 0 24px 64px; }
   .contact-copy { padding: 20px 0 0; text-align: left; transform: none; }
