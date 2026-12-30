@@ -277,14 +277,18 @@ function AppsPage() {
           <small>@Made-by-KD-Designs</small>
         </a>
         <p>
-          Or follow me on{' '}
-          <a className="apps-support-link" href="https://www.instagram.com/made.by.kd.designs/" rel="noreferrer" target="_blank">
-            Instagram
-          </a>{' '}
-          or{' '}
-          <button className="apps-support-feedback" onClick={() => setFeedbackOpen(true)} type="button">
-            share your feedback
-          </button>
+          <span>
+            Or follow me on{' '}
+            <a className="apps-support-link" href="https://www.instagram.com/made.by.kd.designs/" rel="noreferrer" target="_blank">
+              Instagram
+            </a>
+          </span>
+          <span>
+            or{' '}
+            <button className="apps-support-feedback" onClick={() => setFeedbackOpen(true)} type="button">
+              share your feedback
+            </button>
+          </span>
         </p>
       </div>
       <FeedbackModal apps={shippedApps} open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
