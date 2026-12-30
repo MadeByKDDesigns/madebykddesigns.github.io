@@ -3,6 +3,7 @@ import { HashRouter, Link, NavLink, Navigate, Route, Routes } from 'react-router
 import { Instagram, Mail, MapPin } from 'lucide-react';
 import VoteModal from '@/components/VoteModal';
 import GooglePlayModal from '@/components/GooglePlayModal';
+import FeedbackModal from '@/components/FeedbackModal';
 import { supabase } from '@/lib/supabaseClient';
 
 const navigationItems = [
@@ -253,6 +254,9 @@ function AppCard({ app }: { app: AppCardData }) {
 }
 
 function AppsPage() {
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const shippedApps = appCards.filter((app) => !app.comingSoon);
+
   return (
     <section className="apps-page">
       <div className="apps-heading">
@@ -273,10 +277,17 @@ function AppsPage() {
           <small>@Made-by-KD-Designs</small>
         </a>
         <p>
-          <span>Or follow me on Instagram</span>
-          <span>or share your feedback</span>
+          Or follow me on{' '}
+          <a className="apps-support-link" href="https://www.instagram.com/made.by.kd.designs/" rel="noreferrer" target="_blank">
+            Instagram
+          </a>{' '}
+          or{' '}
+          <button className="apps-support-feedback" onClick={() => setFeedbackOpen(true)} type="button">
+            share your feedback
+          </button>
         </p>
       </div>
+      <FeedbackModal apps={shippedApps} open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
     </section>
   );
 }
