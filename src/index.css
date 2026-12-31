@@ -225,8 +225,8 @@ h1 span { color: #14151d; font-weight: inherit; }
 .feedback-card > img { aspect-ratio: 1; display: block; height: auto; object-fit: cover; width: 100%; }
 .feedback-card-body { padding: 14px 12px 13px; }
 .feedback-card-body h3 { color: #14151d; font-family: 'DM Sans', sans-serif; font-size: 15px; letter-spacing: -0.03em; margin: 0 0 10px; }
-.feedback-card-link { color: #646570; display: block; font-size: 11px; font-weight: 600; line-height: 1.35; margin-top: 8px; text-decoration: underline; text-underline-offset: 2px; transition: color 180ms ease; }
-.feedback-card-link:hover { color: #f70746; }
+.feedback-card-link { align-items: center; background: #14151d; border-radius: 8px; color: #fff; display: flex; font-size: 11px; font-weight: 700; justify-content: center; line-height: 1.35; margin-top: 8px; min-height: 42px; padding: 8px 10px; text-align: center; text-decoration: none; transition: background 180ms ease, transform 180ms ease; }
+.feedback-card-link:hover { background: #2b2d36; transform: translateY(-1px); }
 .contact-page { background: #fff; padding-top: 1px; }
 .contact-content { align-items: center; border-top: 1px solid #eee9e8; display: grid; gap: 0; grid-template-columns: 1fr 1fr; margin: 0 auto; max-width: none; min-height: 430px; padding: 48px 0 64px; }
 .contact-copy { justify-self: center; max-width: 500px; padding: 0 32px; text-align: left; transform: translateY(-14px); }
@@ -291,12 +291,16 @@ h1 span { color: #14151d; font-weight: inherit; }
 .vote-modal-overlay {
   align-items: center;
   background: rgba(20, 21, 29, 0.45);
+  bottom: 0;
   display: flex;
+  height: 100%;
   justify-content: center;
   left: 0;
   padding: 24px;
   position: fixed;
+  right: 0;
   top: 0;
+  width: 100%;
   z-index: 100;
   animation: vote-overlay-in 200ms ease;
 }
