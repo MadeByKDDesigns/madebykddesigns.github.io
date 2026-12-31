@@ -9,7 +9,7 @@ import { supabase } from '@/lib/supabaseClient';
 const navigationItems = [
   { label: 'About', path: '/' },
   { label: 'Apps', path: '/apps' },
-  { label: 'Restaurant Week', path: '/restaurantweek' },
+  { label: 'Restaurant Week', path: 'https://madebykddesigns.github.io/chicago-restaurant-week/', external: true },
   { label: 'Contact', path: '/contact' },
 ];
 
@@ -20,7 +20,17 @@ function SiteHeader() {
         KD Designs
       </Link>
       <nav className="site-nav" aria-label="Main navigation">
-        {navigationItems.map((item) => (
+        {navigationItems.map((item) => item.external ? (
+          <a
+            className="nav-link"
+            href={item.path}
+            key={item.path}
+            rel="noreferrer"
+            target="_blank"
+          >
+            {item.label}
+          </a>
+        ) : (
           <NavLink
             className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}
             end={item.path === '/'}
