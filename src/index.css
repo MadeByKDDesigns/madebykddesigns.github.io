@@ -216,7 +216,7 @@ h1 span { color: #14151d; font-weight: inherit; }
   transition: color 180ms ease;
 }
 .apps-support-link:hover, .apps-support-feedback:hover { color: #14151d; }
-.feedback-modal { max-height: calc(100vh - 48px); max-width: 760px; overflow-y: auto; }
+.feedback-modal { max-height: calc(100vh - 48px); max-width: 900px; overflow-y: auto; width: 66vw; }
 .feedback-modal-header { padding-right: 24px; }
 .feedback-modal-header h2 { font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.05em; line-height: 1.15; margin: 0 0 7px; }
 .feedback-modal-header p { color: #646570; font-size: 13px; line-height: 1.5; margin: 0 0 20px; }
@@ -263,6 +263,7 @@ h1 span { color: #14151d; font-weight: inherit; }
   .apps-support p { font-size: 11px; line-height: 1.25; }
   .apps-support p span { display: block; }
   .feedback-grid { grid-template-columns: 1fr; }
+  .feedback-modal { width: 100%; }
   .contact-content { display: block; min-height: 0; padding: 0 24px 64px; }
   .contact-copy { padding: 20px 0 0; text-align: left; transform: none; }
   .contact-copy p { font-size: 14px; }
